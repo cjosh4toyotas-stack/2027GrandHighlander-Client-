@@ -159,6 +159,7 @@ table.cmp{width:100%}
 .cmp th.trimbox{background:var(--grad);color:#fff;text-align:center;vertical-align:bottom;padding:34px 12px 10px;border-left:2px solid var(--bg);border-bottom:3px solid var(--pc);min-width:150px;text-shadow:0 1px 2px rgba(0,0,0,.7)}
 .cmp th.trimbox .nm{display:block;font-size:15px;line-height:1.2}
 .cmp th.trimbox .ps{display:block;font-size:11px;font-weight:normal;margin-top:4px;color:rgba(255,255,255,.88)}
+.cmp th.trimbox .ps2{display:grid;grid-template-columns:1fr 1fr;font-size:12px;font-weight:600;color:#fff}.cmp th.trimbox .ps2>span{text-align:center}
 .cmp .x{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.5);color:#fff;cursor:pointer;font-size:15px;line-height:20px;padding:0}
 .cmp .x:hover{background:var(--red);border-color:var(--red)}
 .cmp td.feat{position:sticky;left:0;z-index:2;background:var(--panel);min-width:240px}
@@ -1012,7 +1013,9 @@ function makeCompare(root,tableSel,body,opts){
     t.style.minWidth=cols.length?`${240+cols.length*150}px`:'0';
     let h=`<thead><tr><th class="fh">${opts.first||'Feature'}</th>`+cols.map(c=>{
       const l=lab(c);
-      return `<th class="trimbox k-${colKind(c,st.ps)}" scope="col"><span class="nm">${l.name}</span><span class="ps">${l.ps}</span><button type="button" class="x" data-id="${c.id}" aria-label="Remove ${l.name} from the comparison">×</button></th>`;
+      const kd=colKind(c,st.ps);
+      const psh=kd==="dual"?`<span class="ps ps2"><span>Hybrid</span><span>Gas</span></span>`:`<span class="ps">${l.ps}</span>`;
+      return `<th class="trimbox k-${kd}" scope="col"><span class="nm">${l.name}</span>${psh}<button type="button" class="x" data-id="${c.id}" aria-label="Remove ${l.name} from the comparison">×</button></th>`;
     }).join('')+'</tr></thead><tbody>';
     h+=cols.length?body(cols,st.ps):'<tr><td class="feat empty">Every trim is hidden. Tap a trim above to add it back.</td></tr>';
     t.innerHTML=h+'</tbody>';
