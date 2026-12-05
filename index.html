@@ -56,6 +56,7 @@ ul.clean li:before{content:"";position:absolute;left:2px;top:13px;width:7px;heig
 .trim.dimmed{opacity:.28}
 .trim .pt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
 .trim .badge{position:absolute;top:16px;right:16px;font-size:11px;padding:3px 9px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--muted)}
+@media(max-width:600px){.trim .badge{position:static;display:inline-block;margin:0 0 10px}}
 .adds{margin-top:12px}
 .adds h4{margin:12px 0 4px;font-size:13px;color:var(--red);text-transform:uppercase;letter-spacing:1px}
 .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
@@ -576,22 +577,22 @@ const PT = {
 };
 const TRIMS = [
  {id:"xle",name:"XLE",pts:{hybrid:{codes:"Hybrid XLE (FWD) 6716 · Hybrid XLE (AWD) 6722",mpg:"37 / 34 / 36 FWD · 36 / 32 / 34 AWD"},gas:{codes:"XLE (FWD) 6702 · XLE (AWD) 6708",mpg:"21 / 28 / 24 FWD · 21 / 27 / 23 AWD"}},
-  seats:"7 standard · 8-passenger bench optional",
+  seats:"7 passengers standard · 8 passengers optional",
   adds:["18-in. multi-spoke gray gloss wheels","SofTex®-trimmed front-, second- and third-row seats; heated front seats","Leather-trimmed heated tilt/telescopic steering wheel (heated is new standard for 2027)","Combination meter with analog gauges and 7-in. color Multi-Information Display","Auto-dimming rearview mirror with HomeLink® universal garage door opener","Height-adjustable power liftgate with jam protection","Heated power outside mirrors with blind spot warning indicators","6-speaker audio system","Silver-painted roof rails; color-keyed outside door handles","Available: Panoramic Moonroof, Bench Seat"]},
  {id:"woodland",name:"Hybrid Woodland Edition",pts:{hybrid:{codes:"Hybrid Woodland Edition (AWD) · new for 2027",mpg:"34 combined"}},
-  seats:"7 only",
+  seats:"7 passengers only",
   base:"Adds to or replaces XLE equipment",
   adds:["Standard 2.5L Hybrid with Electronic On-Demand AWD","18-in. matte black alloy wheels with all-terrain tires","Additional 0.5 in. of ground clearance from the all-terrain tires and taller springs","Black badges, roof rails, mirror caps and shark-fin antenna; black accent trim around the headlights and windows","Roof rails with cross bars","LED fog lamps","Tow hitch and mudguards","Removable Woodland-branded second-row console cooler (holds up to six 12-oz. cans)","Enhanced lighting and a Woodland-branded tray with pop-up dividers in the rear cargo area","All-weather floor mats with Woodland logo","One 120V/1500W AC power outlet","Black leather-trimmed seats; heated steering wheel","7-passenger seating with second-row captain's chairs"]},
  {id:"limited",name:"Limited",pts:{hybrid:{codes:"Hybrid Limited (AWD) 6724",mpg:"36 / 32 / 34"},gas:{codes:"Limited (FWD) 6704 · Limited (AWD) 6710",mpg:"21 / 28 / 24 FWD · 20 / 26 / 22 AWD"}},
-  seats:"7 standard · 8-passenger bench optional",
+  seats:"7 passengers standard · 8 passengers optional",
   base:"Adds to XLE",
   adds:["20-in. silver chrome metallic multi-spoke wheels","Leather-trimmed front- and second-row seats; heated and ventilated front seats; driver's-seat memory function","Heated second-row outboard seats","12.3-in. digital meter with selectable gauge display screens","11-speaker JBL® Premium Audio system including subwoofer and amplifier","Height-adjustable foot-activated power liftgate with jam protection","Front and Rear Parking Assist with Automatic Braking","Rain-sensing windshield wipers; LED Daytime Running Lights; LED fog lights","Power-folding heated outside mirrors with blind spot warning indicators","Ambient interior lighting; front doorsill metal scuff plate","Hybrid Limited: two 120V outlets (1500W shared) · Limited: one 120V auxiliary AC power outlet","Available: Panoramic Moonroof, Panoramic View Monitor, Bench Seat, gray or brown wood-patterned door trim"]},
  {id:"platinum",name:"Platinum",pts:{gas:{codes:"Platinum (AWD) 6712",mpg:"20 / 26 / 22"}},
-  seats:"7 only",
+  seats:"7 passengers only",
   base:"Adds to Limited",
   adds:["Standard all-wheel drive with Multi-Terrain Select","20-in. two-tone multi-spoke silver-and-black wheels (new for 2027)","Power tilt/slide panoramic roof with power sunshade","Heated and ventilated second-row outboard seats","10-in. color Head-Up Display (HUD) with speedometer, Road Sign Assist and navigation","Digital rearview mirror with HomeLink® universal transceiver","Panoramic View Monitor with 360-degree Overhead View and Curb View","Traffic Jam Assist (active Drive Connect trial or subscription required)","User Profile Face Identification (driver monitor camera)","Leather-trimmed heated tilt/telescopic steering wheel with paddle shifters","LED rear hatch cargo illumination","Leather in Black, Light Gray or Portobello","No factory options — fully equipped"]},
  {id:"maxplat",name:"Hybrid MAX Platinum",pts:{max:{codes:"Hybrid MAX Platinum (AWD) 6732",mpg:"26 / 27 / 27"}},
-  seats:"7 only",
+  seats:"7 passengers only",
   base:"Everything on Platinum, with Hybrid MAX",
   adds:["Hybrid MAX powertrain — 362 net combined hp, 400 lb.-ft.; Full-Time Electronic All-Wheel Drive; 6-speed automatic with paddle shifters","20-in. two-tone multi-spoke silver-and-black wheels; dual exhaust","Black exterior accents (new for 2027): matte-black front grille, black-painted hood trim, black window moldings, black power-folding mirrors, black roof rails and black shark-fin antenna","Leather-trimmed with Ultrasuede® front- and second-row seats in Black, Light Gray or Portobello; heated and ventilated front and second-row outboard seats","Bronze-colored dashboard trim and black geometric-pattern door trim","Panoramic roof, 10-in. Head-Up Display, digital rearview mirror, Panoramic View Monitor, Traffic Jam Assist, User Profile Face Identification — all standard","Two 120V outlets (1500W shared); LED rear hatch cargo illumination","Silver-painted front chin spoiler and rear lower bumper","No factory options — fully equipped"]}
 ];
