@@ -315,13 +315,6 @@ ul.clean li:before{transform:none;width:6px;height:6px;top:13px}
 .std-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 20px 12px;font-size:13px;color:#fff;background:linear-gradient(180deg,transparent,rgba(0,0,0,.78))}
 #colorcards{align-items:start}
 .unit-pic{margin:6px -4px 2px}
-.sold-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.sold-list li{display:grid;grid-template-columns:1.3fr 1.6fr auto auto;align-items:center;gap:6px 16px;padding:12px 16px;border:1px solid color-mix(in srgb,var(--pc) 40%,transparent);border-left:4px solid var(--pc);border-radius:10px;background:var(--panel);font-size:14px}
-.sold-list .sl-name{font-weight:600}
-.sold-list .sl-col{color:var(--muted);font-size:13px;display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px}.sold-list .sl-col .sw{margin:0}
-.sold-list .sl-price{font-weight:600;white-space:nowrap}
-.sold-list .sl-badge{position:static;font-size:10px;padding:4px 9px}
-@media(max-width:700px){.sold-list li{grid-template-columns:1fr auto}.sold-list .sl-col{grid-column:1/-1;order:3}.sold-list .sl-price{order:2}.sold-list .sl-badge{display:none}}
 .unit.sold .unit-pic img{filter:grayscale(.35)}
 .wide-photo{margin:0 0 18px;position:relative;overflow:hidden;border-radius:12px;border:1px solid var(--line)}
 .wide-photo img{display:block;width:100%;height:clamp(220px,34vw,440px);object-fit:cover;object-position:40% 62%}
@@ -1132,10 +1125,6 @@ function unitCard(u,avail){
     ${avail?`<a class="reserve" href="${sms}">${IC('s-chat','ic16')}Reserve — Text Josh</a><div class="line" style="margin-top:6px"><a href="#trim-${trim.includes('Platinum')?(pt==='max'?'maxplat':'platinum'):trim.includes('Woodland')?'woodland':trim.includes('Limited')?'limited':'xle'}" style="color:var(--muted);font-size:12px">See what this trim includes ↑</a></div>`:''}
   </div>`;
 }
-function soldRow(u){
-  const [cat,trim,model,ext,int_,vin,codes,msrp]=u; const e=EXT[ext]||[ext,"#666"]; const pt=TRIMPT[trim];
-  return `<li class="pt-${pt}"><span class="sl-name">2027 Grand Highlander ${trim} ${drive(model)}</span><span class="sl-col"><span class="sw"><i style="background:${e[1]}"></i>${e[0]}</span> · ${INT[int_]||int_} interior</span><span class="sl-price">$${msrp.toLocaleString()}</span><span class="badge-sold sl-badge">SOLD</span></li>`;
-}
 function renderInventory(){
   const root=document.getElementById('invroot');
   if(!SHEET_LIVE){root.innerHTML="<div class=\"note\">Inventory is temporarily offline. Call or text Josh at 319-631-1461 for what is open right now.</div>";return;}
@@ -1145,7 +1134,7 @@ function renderInventory(){
   const order={G:0,F:1,FI:1,A:2};
   av.sort((a,b)=>order[a[0]]-order[b[0]]||a[7]-b[7]); sold.sort((a,b)=>a[1].localeCompare(b[1])||a[7]-b[7]);
   root.innerHTML=`<div class="inv-sub" style="color:#7dffb0">Available now<span>${av.length} unit${av.length===1?'':'s'} open</span></div><div class="inv-grid">${av.map(u=>unitCard(u,true)).join('')}</div>
-  <div class="inv-sub" style="color:#ff8a94">Sold<span>${sold.length} units spoken for — shown for reference</span></div><ul class="sold-list">${sold.map(soldRow).join('')}</ul>`;
+  <div class="inv-sub" style="color:#ff8a94">Sold<span>${sold.length} units spoken for — shown for reference</span></div><div class="inv-grid">${sold.map(u=>unitCard(u,false)).join('')}</div>`;
 }
 renderInventory();
 
