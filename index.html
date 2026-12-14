@@ -66,6 +66,9 @@ ul.clean li:before{content:"";position:absolute;left:2px;top:13px;width:7px;heig
 @media(max-width:600px){.trim .badge{position:static;display:inline-block;margin:0 0 10px}}
 .adds{margin-top:12px}
 .adds h4{margin:12px 0 4px;font-size:13px;color:var(--red);text-transform:uppercase;letter-spacing:1px}
+.opts{margin-top:16px;padding-top:12px;border-top:2px solid var(--gs)}
+.opts h4{margin:0 0 6px;font-size:13px;color:var(--gs);text-transform:uppercase;letter-spacing:1px}
+.opts li b{color:var(--gs)}
 .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
 table{border-collapse:collapse;width:100%;min-width:900px;font-size:13px}
 th,td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -250,7 +253,7 @@ footer{background:rgba(12,12,16,.55);-webkit-backdrop-filter:blur(6px);backdrop-
 /* ---- Toyota typography + iconography ---- */
 body{font-family:var(--font);font-weight:400;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 button{font-family:inherit}
-h1,h2,h3,h4,.tag,.adds h4,.trim .pt,tr.grp td,.cmp tbody tr.grp td,.badge-av,.badge-sold,.unit .stat-lbl,.hero-title,.hero-title .ln1,.hero-title .ln2,.hero-title .yr,.hero-eyebrow{letter-spacing:0}
+h1,h2,h3,h4,.tag,.adds h4,.opts h4,.trim .pt,tr.grp td,.cmp tbody tr.grp td,.badge-av,.badge-sold,.unit .stat-lbl,.hero-title,.hero-title .ln1,.hero-title .ln2,.hero-title .yr,.hero-eyebrow{letter-spacing:0}
 h2{display:flex;align-items:center;gap:14px;padding-left:0;border-left:0;font-size:30px;font-weight:600;line-height:.95;margin:0 0 12px}
 h3,h4,.card h3,.unit h3,th{font-weight:600}
 .lead{font-size:16px}
@@ -376,7 +379,6 @@ header .mia figcaption{font-size:10px;line-height:1.3;color:rgba(255,255,255,.8)
   <a href="#trims">Trims</a>
   <a href="#matrix">Feature comparison</a>
   <a href="#standard">Standard equipment</a>
-  <a href="#options">Factory options</a>
   <a href="#seating">Seating & space</a>
   <a href="#colors">Colors</a>
   <a href="#specs">Specs</a>
@@ -463,7 +465,7 @@ header .mia figcaption{font-size:10px;line-height:1.3;color:rgba(255,255,255,.8)
 </section>
 
 <!-- MATRIX -->
-<section id="matrix" class="band band-white">
+<section id="matrix" class="band band-black">
   <h2><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-compare"/></svg><span>Feature comparison — exact status on every trim</span></h2>
   <p class="lead">Only features that differ between trims are listed. Choose Gas or Hybrid, then tap trims on or off to narrow the table to the ones you're deciding between. Standard equipment shared by every trim from XLE up is listed below the table.</p>
   <div class="cmp-bar">
@@ -503,19 +505,6 @@ header .mia figcaption{font-size:10px;line-height:1.3;color:rgba(255,255,255,.8)
       <li>Safety Connect® and Service Connect (5-year minimum trial); Remote Connect (5-year trial, up from 1 year); Drive Connect (3-month trial, down from 1 year); Wi-Fi Connect (up to 30-day/3 GB trial)</li>
     </ul>
   </div>
-</section>
-
-<!-- OPTIONS -->
-<section id="options" class="band band-white">
-  <h2><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-options"/></svg><span>Factory options</span></h2>
-  <p class="lead">These are the only factory-installed options for 2027. Everything else is decided by the trim.</p>
-  <div class="tablewrap"><table style="min-width:700px">
-    <tr><th>Option (code)</th><th>What it is</th><th>Offered on</th></tr>
-    <tr><td><b>Panoramic Moonroof (SR)</b></td><td>Power tilt/slide panoramic roof with power sunshade</td><td>XLE, Hybrid XLE, Hybrid Woodland Edition, Limited, Hybrid Limited — standard on Platinum and Hybrid MAX Platinum</td></tr>
-    <tr><td><b>Panoramic View Monitor (SB)</b></td><td>360-degree Overhead View in low-speed drive and reverse, and Curb View</td><td>Limited, Hybrid Limited — standard on Platinum and Hybrid MAX Platinum; not offered on XLE</td></tr>
-    <tr><td><b>Bench Seat (BS)</b></td><td>8-passenger second-row bench in place of captain's chairs</td><td>XLE, Hybrid XLE, Limited, Hybrid Limited</td></tr>
-  </table></div>
-  <p class="disc" style="margin-top:10px">Platinum and Hybrid MAX Platinum have no factory options — the moonroof and Panoramic View Monitor are already standard. LE and Hybrid LE have no factory options. On the Hybrid Woodland Edition, the panoramic moonroof is the available factory option.</p>
 </section>
 
 <!-- SEATING -->
@@ -623,17 +612,17 @@ const PT = {
   gas:{name:"2.4L Turbo",hp:"265 hp",tq:"310 lb.-ft.",trans:"8-speed automatic",awd:"Dynamic Torque Control AWD",tow:"5,000 lb.",mpg:"21 / 27 / 23"}
 };
 const TRIMS = [
- {id:"xle",name:"XLE",pts:{hybrid:{codes:"Hybrid XLE (FWD) 6716 · Hybrid XLE (AWD) 6722",mpg:"37 / 34 / 36 FWD · 36 / 32 / 34 AWD"},gas:{codes:"XLE (FWD) 6702 · XLE (AWD) 6708",mpg:"21 / 28 / 24 FWD · 21 / 27 / 23 AWD"}},
+ {id:"xle",opts:[["Panoramic Moonroof (SR)","Power tilt/slide panoramic roof with power sunshade"],["Bench Seat (BS)","8-passenger second-row bench in place of captain's chairs"]],name:"XLE",pts:{hybrid:{codes:"Hybrid XLE (FWD) 6716 · Hybrid XLE (AWD) 6722",mpg:"37 / 34 / 36 FWD · 36 / 32 / 34 AWD"},gas:{codes:"XLE (FWD) 6702 · XLE (AWD) 6708",mpg:"21 / 28 / 24 FWD · 21 / 27 / 23 AWD"}},
   seats:"7 passengers standard · 8 passengers optional",
-  adds:["18-in. multi-spoke gray gloss wheels","SofTex®-trimmed front-, second- and third-row seats; heated front seats","Leather-trimmed heated tilt/telescopic steering wheel (heated is new standard for 2027)","Combination meter with analog gauges and 7-in. color Multi-Information Display","Auto-dimming rearview mirror with HomeLink® universal garage door opener","Height-adjustable power liftgate with jam protection","Heated power outside mirrors with blind spot warning indicators","6-speaker audio system","Silver-painted roof rails; color-keyed outside door handles","Available: Panoramic Moonroof, Bench Seat"]},
- {id:"woodland",name:"Hybrid Woodland Edition",pts:{hybrid:{codes:"Hybrid Woodland Edition (AWD) · new for 2027",mpg:"34 combined"}},
+  adds:["18-in. multi-spoke gray gloss wheels","SofTex®-trimmed front-, second- and third-row seats; heated front seats","Leather-trimmed heated tilt/telescopic steering wheel (heated is new standard for 2027)","Combination meter with analog gauges and 7-in. color Multi-Information Display","Auto-dimming rearview mirror with HomeLink® universal garage door opener","Height-adjustable power liftgate with jam protection","Heated power outside mirrors with blind spot warning indicators","6-speaker audio system","Silver-painted roof rails; color-keyed outside door handles"]},
+ {id:"woodland",opts:[["Panoramic Moonroof (SR)","Power tilt/slide panoramic roof with power sunshade"]],name:"Hybrid Woodland Edition",pts:{hybrid:{codes:"Hybrid Woodland Edition (AWD) · new for 2027",mpg:"34 combined"}},
   seats:"7 passengers only",
   base:"Adds to or replaces XLE equipment",
   adds:["Standard 2.5L Hybrid with Electronic On-Demand AWD","18-in. matte black alloy wheels with all-terrain tires","Additional 0.5 in. of ground clearance from the all-terrain tires and taller springs","Black badges, roof rails, mirror caps and shark-fin antenna; black accent trim around the headlights and windows","Roof rails with cross bars","LED fog lamps","Tow hitch and mudguards","Removable Woodland-branded second-row console cooler (holds up to six 12-oz. cans)","Enhanced lighting and a Woodland-branded tray with pop-up dividers in the rear cargo area","All-weather floor mats with Woodland logo","One 120V/1500W AC power outlet","Black leather-trimmed seats; heated steering wheel","7-passenger seating with second-row captain's chairs"]},
- {id:"limited",name:"Limited",pts:{hybrid:{codes:"Hybrid Limited (AWD) 6724",mpg:"36 / 32 / 34"},gas:{codes:"Limited (FWD) 6704 · Limited (AWD) 6710",mpg:"21 / 28 / 24 FWD · 20 / 26 / 22 AWD"}},
+ {id:"limited",opts:[["Panoramic Moonroof (SR)","Power tilt/slide panoramic roof with power sunshade"],["Panoramic View Monitor (SB)","360-degree Overhead View in low-speed drive and reverse, and Curb View"],["Bench Seat (BS)","8-passenger second-row bench in place of captain's chairs"]],name:"Limited",pts:{hybrid:{codes:"Hybrid Limited (AWD) 6724",mpg:"36 / 32 / 34"},gas:{codes:"Limited (FWD) 6704 · Limited (AWD) 6710",mpg:"21 / 28 / 24 FWD · 20 / 26 / 22 AWD"}},
   seats:"7 passengers standard · 8 passengers optional",
   base:"Adds to XLE",
-  adds:["20-in. silver chrome metallic multi-spoke wheels","Leather-trimmed front- and second-row seats; heated and ventilated front seats; driver's-seat memory function","Heated second-row outboard seats","12.3-in. digital meter with selectable gauge display screens","11-speaker JBL® Premium Audio system including subwoofer and amplifier","Height-adjustable foot-activated power liftgate with jam protection","Front and Rear Parking Assist with Automatic Braking","Rain-sensing windshield wipers; LED Daytime Running Lights; LED fog lights","Power-folding heated outside mirrors with blind spot warning indicators","Ambient interior lighting; front doorsill metal scuff plate","Hybrid Limited: two 120V outlets (1500W shared) · Limited: one 120V auxiliary AC power outlet","Available: Panoramic Moonroof, Panoramic View Monitor, Bench Seat, gray or brown wood-patterned door trim"]},
+  adds:["20-in. silver chrome metallic multi-spoke wheels","Leather-trimmed front- and second-row seats; heated and ventilated front seats; driver's-seat memory function","Heated second-row outboard seats","12.3-in. digital meter with selectable gauge display screens","11-speaker JBL® Premium Audio system including subwoofer and amplifier","Height-adjustable foot-activated power liftgate with jam protection","Front and Rear Parking Assist with Automatic Braking","Rain-sensing windshield wipers; LED Daytime Running Lights; LED fog lights","Power-folding heated outside mirrors with blind spot warning indicators","Ambient interior lighting; front doorsill metal scuff plate","Hybrid Limited: two 120V outlets (1500W shared) · Limited: one 120V auxiliary AC power outlet","Gray or brown wood-patterned door trim available"]},
  {id:"platinum",name:"Platinum",pts:{gas:{codes:"Platinum (AWD) 6712",mpg:"20 / 26 / 22"}},
   seats:"7 passengers only",
   base:"Adds to Limited",
@@ -948,6 +937,7 @@ function renderTrims(){
       <div class="chips">${ptChips(t,first)}</div>
       <div class="ptbox pt-${first}">${ptStats(t,first)}</div>
       <div class="adds"><h4>${t.base?'Adds':'Includes'}</h4><ul class="clean">${t.adds.map(a=>`<li>${a}</li>`).join('')}</ul></div>
+      ${t.opts?`<div class="opts"><h4>Available factory options</h4><ul class="clean">${t.opts.map(o=>`<li><b>${o[0]}</b> — ${o[1]}</li>`).join('')}</ul></div>`:''}
     </div>`;
   }).join('');
   el.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',e=>{
