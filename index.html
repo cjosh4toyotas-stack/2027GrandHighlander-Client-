@@ -1099,26 +1099,26 @@ const INT={EA20:"Black SofTex®",EA10:"Light Gray SofTex®",LC20:"Black Leather"
 const OPT={SR:"Panoramic Moonroof",SB:"Panoramic View Monitor",BS:"8-passenger Bench Seat",PC:"Premium Paint",DH:"Tow Hitch Receiver Package",'2T':"All-Weather Floor Liner Package",G4:"Illuminated Door Sills",J6:"Illuminated Cargo Sills",MF:"Mudguards",PL:"Logo Side Puddle Lamp",D5:"Door Edge Guards",'43':"Rear Hatch Cargo Lamps",'87':"Toyota Multimedia Screen Protector",WL:"Alloy Wheel Locks",'3T':"Cross Bar Kit",'3P':"Paint Protection Film: Hood, Fenders, Mirror Backs & Door Cups",BM:"Body Side Moldings",'3C':"Blackout Emblem Overlays And Nameplate Overlay",V1:"Integrated Dashcam",FL:"20-in. Black Satin Wheels",BK:"Nameplate Black Overlay",'1S':"SiriusXM® Trial Offering: 33 Months",'1Y':"Connected Services Trial Offering: 2 Additional Years of Drive Connect & Remote Connect",'59':"Quick Charging Cable Package",GN:"Cargo Net: Envelope",RB:"Running Boards",FE:null};
 const CAT={G:"In stock",F:"In transit",FI:"In transit",A:"Scheduled for production"};
 const TRIMPT={"Hybrid XLE":"hybrid","Hybrid Woodland":"hybrid","Hybrid Woodland Edition":"hybrid","Hybrid Limited":"hybrid","Hybrid MAX Platinum":"max","XLE":"gas","Limited":"gas","Platinum":"gas"};
-// [cat, trim, model, ext, int, vin, codes, msrp, reserved, comments]
+// [cat, trim, model, ext, int, vin, codes, msrp, status]
 const INV=[
-["G", "Platinum", "6712A", "0218", "LB10", "5TDAAAB54VS165778", "FE 2T", 57728, "N", ""],
-["G", "Platinum", "6712A", "08X8", "LB40", "5TDAAAB56VS163868", "FE 2T 3C 3T 87 BM D5 G4", 59304, "N", ""],
-["F", "Platinum", "6712A", "08X8", "LB20", "5TDAAAB53VS165982", "FE 2T MF", 57903, "N", ""],
-["F", "Hybrid XLE", "6722A", "01L6", "EA10", "5TDACAB50VS141715", "FE BS SR 2T", 52113, "Y", "BB#SHEFFIELD"],
-["A", "XLE", "6708A", "0089", "EA10", "5TDAAAB53VS49D505", "FE PC 2T", 49488, "Y", "CD# KUNKEL"],
-["A", "XLE", "6708A", "01L6", "EA10", "5TDAAAB54VS50G018", "FE 2T 43 DH", 50293, "Y", "MW BLUE"],
-["A", "Platinum", "6712A", "0089", "LB40", "5TDAAAB53VS50G253", "FE PC 2T DH MF PL", 59483, "Y", "MH WOLFE"],
-["A", "Platinum", "6712A", "03T3", "LB40", "5TDAAAB57VS50E120", "FE PC 2T MF", 58378, "N", ""],
-["A", "Hybrid XLE", "6722A", "0218", "EA10", "5TDACAB58VS01F851", "FE 2T", 50763, "Y", "HS#FETT"],
-["A", "Hybrid Limited", "6724A", "0089", "LC20", "5TDACAB54VS02E353", "FE PC SB SR 2T 43 BM D5 G4 J6 MF PL", 59784, "Y", "HS#KENT"],
-["A", "Hybrid Limited", "6724A", "01L6", "LC10", "5TDACAB59VS02E252", "FE SB 2T DH", 56923, "Y", "CD#WILSON"],
-["A", "Hybrid Limited", "6724A", "01L6", "LC20", "5TDACAB5XVS01F267", "FE SB 2T 43 MF", 56518, "N", "$10INT -SB HS#MCGRATH"],
-["A", "Hybrid MAX Platinum", "6732A", "0089", "LA40", "5TDADAB58VS02F535", "FE PC 2T DH", 63863, "N", ""],
-["A", "Hybrid MAX Platinum", "6732A", "01H5", "LA10", "5TDADAB54VS01E175", "FE 2T MF", 62633, "N", ""],
-["A", "Hybrid MAX Platinum", "6732A", "01H5", "LA20", "5TDADAB50VS02F514", "FE 2T 3C BM FL G4", 65186, "Y", "HS#SIEBELS"],
-["A", "Hybrid MAX Platinum", "6732A", "0218", "LA20", "5TDADAB57VS01E316", "FE 2T", 62458, "Y", "MW#YIM"],
-["A", "Hybrid MAX Platinum", "6732A", "0218", "LA40", "5TDADAB53VS02G334", "FE 2T", 62458, "Y", "EA#FARWELL"]
-];
+["G", "Platinum", "6712A", "0218", "LB10", "5TDAAAB54VS165778", "FE 2T", 57728, "open"],
+["G", "Platinum", "6712A", "08X8", "LB40", "5TDAAAB56VS163868", "FE 2T 3C 3T 87 BM D5 G4", 59304, "open"],
+["F", "Platinum", "6712A", "08X8", "LB20", "5TDAAAB53VS165982", "FE 2T MF", 57903, "open"],
+["F", "Hybrid XLE", "6722A", "01L6", "EA10", "5TDACAB50VS141715", "FE BS SR 2T", 52113, "sold"],
+["A", "XLE", "6708A", "0089", "EA10", "5TDAAAB53VS49D505", "FE PC 2T", 49488, "sold"],
+["A", "XLE", "6708A", "01L6", "EA10", "5TDAAAB54VS50G018", "FE 2T 43 DH", 50293, "sold"],
+["A", "Platinum", "6712A", "0089", "LB40", "5TDAAAB53VS50G253", "FE PC 2T DH MF PL", 59483, "sold"],
+["A", "Platinum", "6712A", "03T3", "LB40", "5TDAAAB57VS50E120", "FE PC 2T MF", 58378, "open"],
+["A", "Hybrid XLE", "6722A", "0218", "EA10", "5TDACAB58VS01F851", "FE 2T", 50763, "sold"],
+["A", "Hybrid Limited", "6724A", "0089", "LC20", "5TDACAB54VS02E353", "FE PC SB SR 2T 43 BM D5 G4 J6 MF PL", 59784, "sold"],
+["A", "Hybrid Limited", "6724A", "01L6", "LC10", "5TDACAB59VS02E252", "FE SB 2T DH", 56923, "sold"],
+["A", "Hybrid Limited", "6724A", "01L6", "LC20", "5TDACAB5XVS01F267", "FE SB 2T 43 MF", 56518, "sold"],
+["A", "Hybrid MAX Platinum", "6732A", "0089", "LA40", "5TDADAB58VS02F535", "FE PC 2T DH", 63863, "open"],
+["A", "Hybrid MAX Platinum", "6732A", "01H5", "LA10", "5TDADAB54VS01E175", "FE 2T MF", 62633, "open"],
+["A", "Hybrid MAX Platinum", "6732A", "01H5", "LA20", "5TDADAB50VS02F514", "FE 2T 3C BM FL G4", 65186, "sold"],
+["A", "Hybrid MAX Platinum", "6732A", "0218", "LA20", "5TDADAB57VS01E316", "FE 2T", 62458, "sold"],
+["A", "Hybrid MAX Platinum", "6732A", "0218", "LA40", "5TDADAB53VS02G334", "FE 2T", 62458, "sold"]
+;
 function drive(model){return model.startsWith("6716")?"FWD":"AWD";}
 function isTempVin(v){return /[A-Z]/.test(v.slice(11,14)) && /\d[A-Z]\d{3}$/.test(v);}
 function codesText(codes){
@@ -1147,8 +1147,7 @@ function unitCard(u,avail){
 function renderInventory(){
   const root=document.getElementById('invroot');
   if(!SHEET_LIVE){root.innerHTML="<div class=\"note\">Inventory is temporarily offline. Call or text Josh at 319-631-1461 for what is open right now.</div>";return;}
-  const hasName=u=>/#\s*[A-Za-z]{2,}|[A-Za-z]{4,}|[A-Z][a-z]{2,}/.test(u[9]||''); // a customer name in the comments means it's sold
-  const isOpen=u=>u[8]==='N' && !hasName(u) && !u[2].startsWith('6724'); // every Hybrid Limited (6724) is spoken for
+  const isOpen=u=>u[8]==='open';
   const av=INV.filter(isOpen), sold=INV.filter(u=>!isOpen(u));
   const order={G:0,F:1,FI:1,A:2};
   av.sort((a,b)=>order[a[0]]-order[b[0]]||a[7]-b[7]); sold.sort((a,b)=>a[1].localeCompare(b[1])||a[7]-b[7]);
