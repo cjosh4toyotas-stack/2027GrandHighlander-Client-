@@ -1118,7 +1118,7 @@ const INV=[
 ["A", "Hybrid MAX Platinum", "6732A", "01H5", "LA20", "5TDADAB50VS02F514", "FE 2T 3C BM FL G4", 65186, "sold"],
 ["A", "Hybrid MAX Platinum", "6732A", "0218", "LA20", "5TDADAB57VS01E316", "FE 2T", 62458, "sold"],
 ["A", "Hybrid MAX Platinum", "6732A", "0218", "LA40", "5TDADAB53VS02G334", "FE 2T", 62458, "sold"]
-;
+];
 function drive(model){return model.startsWith("6716")?"FWD":"AWD";}
 function isTempVin(v){return /[A-Z]/.test(v.slice(11,14)) && /\d[A-Z]\d{3}$/.test(v);}
 function codesText(codes){
